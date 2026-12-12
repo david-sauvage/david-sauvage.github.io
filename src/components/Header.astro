@@ -20,12 +20,12 @@ const nav = [
           ./{item.label}
         </a>
       ))}
-      <span class="lang">
+      <span class="lang" role="group" aria-label={t('a11y.langSwitch')}>
         {Object.entries(languages).map(([code, label]) =>
           code === lang ? (
-            <span class="active" aria-current="true">{label}</span>
+            <span class="active" aria-current="true" lang={code} title={t(`a11y.lang.${code as Lang}`)}>{label}</span>
           ) : (
-            <a href={localizedPath(code as Lang, route)} hreflang={code} lang={code}>{label}</a>
+            <a href={localizedPath(code as Lang, route)} hreflang={code} lang={code} aria-label={`${label} — ${t(`a11y.lang.${code as Lang}`)}`}>{label}</a>
           ),
         )}
       </span>

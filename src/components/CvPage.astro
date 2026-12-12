@@ -5,15 +5,20 @@ import { profile, experiences, education, skills, spokenLanguages } from '../dat
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const period = (start: string, end?: string) => `${start} — ${end ?? t('cv.present')}`;
+const locale = lang === 'fr' ? 'fr-FR' : 'en-GB';
+const fmt = (d: string) => {
+  const [y, m] = d.split('-').map(Number);
+  return m ? new Date(y, m - 1).toLocaleDateString(locale, { month: 'short', year: 'numeric' }) : String(y);
+};
+const period = (start: string, end?: string) => `${fmt(start)} — ${end ? fmt(end) : t('cv.present')}`;
 ---
 <section class="hero">
-  <p class="prompt"><span class="user">david@sauvage</span>:<span class="path">~</span>$ whoami</p>
+  <p class="prompt" aria-hidden="true"><span class="user">david@sauvage</span>:<span class="path">~</span>$ whoami</p>
   <h1>{profile.name}<span class="caret" aria-hidden="true"></span></h1>
   <p class="role mono">{profile.title[lang]} <span class="muted">@ {profile.location[lang]}</span></p>
   <ul class="links mono">
     {profile.links.map((l) => (
-      <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a></li>
+      <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> {t('a11y.newTab')}</span></a></li>
     ))}
   </ul>
 </section>
@@ -30,9 +35,10 @@ const period = (start: string, end?: string) => `${start} — ${end ?? t('cv.pre
       <li>
         <div class="when mono muted">{period(xp.start, xp.end)}</div>
         <div class="what">
-          <h3>{xp.role[lang]} <span class="at">· {xp.company}</span></h3>
-          <p class="mono muted small">{xp.location}</p>
-          <p>{xp.description[lang]}</p>
+          <h3>{typeof xp.role === 'string' ? xp.role : xp.role[lang]} <span class="at">· {xp.company}</span></h3>
+          <p class="mono muted small">{xp.subtitle && <>{xp.subtitle[lang]} · </>}{xp.location[lang]}</p>
+          {xp.summary && <p class="summary">{xp.summary[lang]}</p>}
+          <ul class="highlights">{xp.highlights[lang].map((h) => <li>{h}</li>)}</ul>
           {xp.stack && (
             <ul class="tags">{xp.stack.map((s) => <li class="tag">{s}</li>)}</ul>
           )}
@@ -97,12 +103,16 @@ const period = (start: string, end?: string) => `${start} — ${end ?? t('cv.pre
   .about { max-width: 40rem; margin: 0; }
 
   .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
-  .timeline > li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.25rem; }
-  .when { font-size: 0.8rem; padding-top: 0.2rem; }
+  .timeline > li { display: grid; grid-template-columns: 13rem 1fr; gap: 1.25rem; }
+  .when { font-size: 0.8rem; padding-top: 0.2rem; white-space: nowrap; }
   h3 { font-size: 1.05rem; margin: 0; font-weight: 600; }
   .at { color: var(--accent); font-weight: 600; }
   .what p { margin: 0.25rem 0 0.6rem; }
   .small { font-size: 0.78rem; }
+  .summary { font-style: italic; }
+  .highlights { margin: 0.25rem 0 0.75rem; padding: 0; list-style: none; }
+  .highlights li { position: relative; padding-left: 1.1rem; margin: 0.2rem 0; }
+  .highlights li::before { content: '>'; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); font-size: 0.85em; top: 0.1em; }
 
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
   .kv { margin: 0; display: grid; gap: 0.9rem; }

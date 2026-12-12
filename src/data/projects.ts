@@ -15,19 +15,10 @@ export const projects: Project[] = [
     name: 'Qui Suis-Je ? — Quiz Sportif',
     year: '2026',
     description: {
-      fr: 'Quiz de devinettes sur le football et le basket : 200 footballeurs, 180 basketteurs et 50 trophées à débloquer. Application générée avec l\'aide d\'une IA.',
-      en: 'Guessing quiz about football and basketball: 200 footballers, 180 basketball players and 50 trophies to unlock. App built with the help of AI.',
+      fr: "Quiz sportif : retrouver un footballeur ou un basketteur à partir de la chronologie de ses clubs. 200 footballeurs, 180 basketteurs et 50 trophées à débloquer. Application « vibe codée » avec Antigravity, données vérifiées à la main.",
+      en: 'Sports quiz: guess a football or basketball player from the timeline of their clubs. 200 footballers, 180 basketball players and 50 trophies to unlock. App "vibe coded" with Antigravity, data hand-checked.',
     },
-    tags: ['Web', 'Game', 'AI-assisted'],
+    tags: ['Web', 'Game', 'i18n', 'Vibe coding', 'Antigravity'],
     url: 'https://who-am-i-quiz.cc',
-  },
-  {
-    name: 'david-sauvage.github.io',
-    year: '2026',
-    description: {
-      fr: 'Ce site : CV et portfolio statiques, bilingues, construits avec Astro et déployés sur GitHub Pages.',
-      en: 'This website: a static, bilingual resume and portfolio built with Astro and deployed on GitHub Pages.',
-    },
-    tags: ['Astro', 'TypeScript', 'CSS', 'i18n'],
   },
 ];

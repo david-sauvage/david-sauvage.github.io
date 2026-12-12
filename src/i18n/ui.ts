@@ -9,7 +9,13 @@ export const ui = {
   fr: {
     'nav.cv': 'cv',
     'nav.portfolio': 'portfolio',
-    'meta.description': 'David Sauvage — Ingénieur logiciel à Lille. CV et portfolio.',
+    'meta.cv': 'CV de David Sauvage, Senior Software Engineer et lead developer Java / Spring Boot chez Decathlon Digital à Lille : expériences, compétences et formation.',
+    'meta.portfolio': 'Portfolio de David Sauvage, ingénieur logiciel à Lille : projets personnels et professionnels.',
+    'a11y.skip': 'Aller au contenu',
+    'a11y.newTab': '(nouvel onglet)',
+    'a11y.lang.fr': 'Version française',
+    'a11y.lang.en': 'English version',
+    'a11y.langSwitch': 'Langue',
     'cv.about': 'à propos',
     'cv.experience': 'expérience',
     'cv.education': 'formation',
@@ -26,7 +32,13 @@ export const ui = {
   en: {
     'nav.cv': 'resume',
     'nav.portfolio': 'portfolio',
-    'meta.description': 'David Sauvage — Software engineer based in Lille, France. Resume and portfolio.',
+    'meta.cv': 'Resume of David Sauvage, Senior Software Engineer and Java / Spring Boot lead developer at Decathlon Digital in Lille, France: experience, skills and education.',
+    'meta.portfolio': 'Portfolio of David Sauvage, software engineer in Lille, France: personal and professional projects.',
+    'a11y.skip': 'Skip to content',
+    'a11y.newTab': '(opens in a new tab)',
+    'a11y.lang.fr': 'Version française',
+    'a11y.lang.en': 'English version',
+    'a11y.langSwitch': 'Language',
     'cv.about': 'about',
     'cv.experience': 'experience',
     'cv.education': 'education',
@@ -50,8 +62,11 @@ export function useTranslations(lang: Lang) {
 
 /** Construit une URL interne en tenant compte du base path (GitHub Pages) et de la langue. */
 export function localizedPath(lang: Lang, path = '') {
-  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const prefix = lang === defaultLang ? '' : `/${lang}`;
-  const clean = path.replace(/^\/|\/$/g, '');
-  return `${base}${prefix}/${clean}`.replace(/\/+$/, '') || '/';
+  const segments = [
+    import.meta.env.BASE_URL.replace(/^\/|\/$/g, ''),
+    lang === defaultLang ? '' : lang,
+    path.replace(/^\/|\/$/g, ''),
+  ].filter(Boolean);
+  // Slash final : correspond aux URL servies par GitHub Pages (pas de redirection).
+  return segments.length ? `/${segments.join('/')}/` : '/';
 }

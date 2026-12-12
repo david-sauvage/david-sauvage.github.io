@@ -19,6 +19,7 @@ npm run preview
 | Projets du portfolio | `src/data/projects.ts` |
 | Libellés d'interface FR/EN | `src/i18n/ui.ts` |
 | Couleurs / typographie | `src/styles/global.css` |
+| Image d'aperçu (réseaux sociaux) | `node scripts/generate-og.mjs` → `public/og.png` |
 
 Chaque texte bilingue est un objet `{ fr: '...', en: '...' }`. Les pages FR sont à la racine (`/`, `/portfolio`), les pages EN sous `/en/`.
 

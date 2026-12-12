@@ -1,0 +1,74 @@
+---
+import { languages, localizedPath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; route: string; }
+const { lang, route } = Astro.props;
+const t = useTranslations(lang);
+const nav = [
+  { route: '', label: t('nav.cv') },
+  { route: 'portfolio', label: t('nav.portfolio') },
+];
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand mono" href={localizedPath(lang)}>
+      <span class="user">david@sauvage</span><span class="muted">:</span><span class="path">~</span><span class="muted">$</span>
+    </a>
+    <nav class="mono" aria-label="Navigation">
+      {nav.map((item) => (
+        <a href={localizedPath(lang, item.route)} aria-current={item.route === route ? 'page' : undefined}>
+          ./{item.label}
+        </a>
+      ))}
+      <span class="lang">
+        {Object.entries(languages).map(([code, label]) =>
+          code === lang ? (
+            <span class="active" aria-current="true">{label}</span>
+          ) : (
+            <a href={localizedPath(code as Lang, route)} hreflang={code} lang={code}>{label}</a>
+          ),
+        )}
+      </span>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 3.5rem;
+  }
+  .brand { font-size: 0.9rem; font-weight: 700; color: var(--fg); }
+  .brand:hover { text-decoration: none; }
+  .brand .user { color: var(--accent); }
+  .brand .path { color: var(--accent-2); }
+  nav { display: flex; align-items: center; gap: 1.1rem; font-size: 0.85rem; }
+  nav > a { color: var(--muted); }
+  nav > a[aria-current='page'] { color: var(--fg); font-weight: 700; }
+  .lang {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 0.75rem;
+  }
+  .lang > * { padding: 0.15rem 0.45rem; }
+  .lang a { color: var(--muted); }
+  .lang a:hover { text-decoration: none; background: var(--soft); }
+  .lang .active { background: var(--fg); color: var(--bg); }
+  @media (max-width: 30rem) {
+    .brand .path, .brand .muted:last-child { display: none; }
+    nav { gap: 0.7rem; }
+  }
+</style>

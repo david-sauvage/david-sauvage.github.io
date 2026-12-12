@@ -1,0 +1,78 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { projects } from '../data/projects';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="head">
+  <p class="prompt"><span class="user">david@sauvage</span>:<span class="path">~/projects</span>$ ls -l</p>
+  <h1 class="mono">{t('portfolio.title')}<span class="caret" aria-hidden="true"></span></h1>
+  <p class="muted">{t('portfolio.intro')}</p>
+</section>
+
+<ul class="projects">
+  {projects.map((p) => (
+    <li class="card">
+      <div class="titlebar mono" aria-hidden="true">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="file">{p.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-|-$/g, '')}</span>
+      </div>
+      <div class="body">
+        <h2>{p.name} <span class="mono muted year">{p.year}</span></h2>
+        <p>{p.description[lang]}</p>
+        <ul class="tags">{p.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>
+        {(p.url || p.repo) && (
+          <p class="actions mono">
+            {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">→ {t('portfolio.see')}</a>}
+            {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer">→ {t('portfolio.code')}</a>}
+          </p>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .head { padding: 4rem 0 2rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0.75rem 0 0.5rem; letter-spacing: -0.02em; }
+  .projects {
+    list-style: none;
+    padding: 0 0 3rem;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+  .card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .dots { display: inline-flex; gap: 0.3rem; }
+  .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #e2e8f0; }
+  .body { padding: 1.1rem 1.1rem 1.25rem; }
+  h2 { font-size: 1.05rem; margin: 0 0 0.4rem; font-weight: 600; }
+  .year { font-size: 0.75rem; font-weight: 400; margin-left: 0.25rem; }
+  .body > p { margin: 0 0 0.9rem; font-size: 0.95rem; }
+  .actions { display: flex; gap: 1.25rem; margin: 1rem 0 0 !important; font-size: 0.82rem; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
